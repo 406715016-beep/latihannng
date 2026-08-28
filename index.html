@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kata Nama — คู่มือไวยากรณ์มลายู</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Sarabun:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17221f;
+    --ink-soft:#4c5b56;
+    --deep:#0d3733;
+    --deep2:#124a43;
+    --deep3:#0a2b27;
+    --paper:#fbf3e1;
+    --paper2:#f3e6c6;
+    --paper-line:#e6d6ab;
+    --gold:#c99a3b;
+    --gold-light:#e9cd85;
+    --brick:#b8492c;
+    --brick-bg:#f7e2d8;
+    --brick-line:#e3ab93;
+    --ok:#2f7a63;
+    --ok-bg:#dcede2;
+    --ok-line:#a9d2b8;
+    --shadow: 0 18px 40px -20px rgba(10,30,27,.45);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 12% 8%, rgba(201,154,59,.10), transparent 40%),
+      radial-gradient(circle at 88% 92%, rgba(201,154,59,.08), transparent 45%),
+      var(--deep3);
+    color:var(--ink);
+    font-family:'Sarabun', sans-serif;
+    min-height:100vh;
+  }
+  svg{display:block;}
+  .malay{font-family:'Fraunces', serif; font-style:italic; font-weight:600; color:var(--deep2);}
+
+  /* ---------- hidden sprite defs ---------- */
+  #sprite{position:absolute; width:0; height:0; overflow:hidden;}
+
+  /* ---------- shell layout ---------- */
+  .app{
+    display:grid;
+    grid-template-columns: 272px 1fr;
+    min-height:100vh;
+  }
+  @media(max-width:880px){
+    .app{grid-template-columns:1fr;}
+    .rail{position:sticky; top:0; z-index:40; height:auto;}
+  }
+
+  /* ---------- side rail ---------- */
+  .rail{
+    background: linear-gradient(180deg, var(--deep), var(--deep3));
+    color:var(--paper);
+    padding:26px 20px 20px;
+    position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto;
+    border-right:1px solid rgba(233,205,133,.18);
+  }
+  .rail-brand{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+  .rail-brand svg{width:38px; height:38px; flex:none;}
+  .rail-brand .t1{font-family:'Chonburi', serif; font-size:1.05rem; letter-spacing:.3px; line-height:1.25;}
+  .rail-brand .t2{font-size:.72rem; color:var(--gold-light); letter-spacing:.08em;}
+  .rail-strip{margin:14px 0 18px;}
+  .rail-strip svg{width:100%; height:12px;}
+
+  .rail-nav{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px;}
+  .rail-nav button{
+    all:unset; cursor:pointer; display:flex; align-items:baseline; gap:10px;
+    padding:9px 10px; border-radius:10px; font-size:.86rem; color:rgba(251,243,225,.78);
+    line-height:1.35; transition:background .15s, color .15s;
+  }
+  .rail-nav button .n{font-family:'Fraunces',serif; font-style:italic; color:var(--gold-light); font-size:.78rem; flex:none; width:16px;}
+  .rail-nav button:hover{background:rgba(233,205,133,.10); color:var(--paper);}
+  .rail-nav button.active{background:rgba(233,205,133,.18); color:#fff; font-weight:600;}
+  .rail-nav .grp-label{font-size:.68rem; text-transform:uppercase; letter-spacing:.12em; color:var(--gold-light); opacity:.75; margin:14px 4px 2px;}
+
+  .rail-foot{margin-top:22px; padding-top:16px; border-top:1px solid rgba(233,205,133,.18); font-size:.72rem; color:rgba(251,243,225,.55); line-height:1.6;}
+
+  /* ---------- stage ---------- */
+  .stage{padding:36px clamp(16px,4vw,52px) 60px; display:flex; justify-content:center;}
+  .stage-inner{width:100%; max-width:840px;}
+
+  .page{display:none; animation:fade .35s ease;}
+  .page.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--paper-line);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .card-band{height:13px;}
+  .card-band svg{width:100%; height:13px;}
+  .card-pad{padding:clamp(22px,4vw,46px);}
+
+  .eyebrow{font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin:0 0 8px;}
+  h1.pagetitle{font-family:'Chonburi', serif; font-size:clamp(1.5rem,3vw,2.15rem); color:var(--deep); margin:0 0 6px; line-height:1.3;}
+  .lede{color:var(--ink-soft); font-size:1rem; margin:0 0 26px; max-width:60ch;}
+
+  h2.sub{font-family:'Chonburi', serif; font-size:1.15rem; color:var(--deep); margin:30px 0 12px; display:flex; align-items:center; gap:10px;}
+  h2.sub svg{width:20px; height:20px; flex:none;}
+  p{line-height:1.85;}
+
+  .divider{margin:26px 0; height:1px; background:repeating-linear-gradient(90deg, var(--gold-light) 0 6px, transparent 6px 12px);}
+
+  /* word chip */
+  .chip{
+    display:inline-flex; align-items:baseline; gap:8px; background:var(--paper2);
+    border:1px solid var(--paper-line); border-radius:10px; padding:3px 12px; margin:3px 4px 3px 0;
+  }
+  .chip .th{font-size:.82rem; color:var(--ink-soft);}
+
+  /* grid of category cards */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:18px 0;}
+  @media(max-width:600px){.grid2{grid-template-columns:1fr;}}
+  .catbox{background:#fff; border:1px solid var(--paper-line); border-radius:16px; padding:18px 20px;}
+  .catbox h3{margin:0 0 4px; font-size:1rem; color:var(--deep2); font-family:'Sarabun'; font-weight:700;}
+  .catbox .sm{font-size:.82rem; color:var(--ink-soft); margin-bottom:10px;}
+
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:.92rem;}
+  table.tbl th{background:var(--deep); color:var(--paper); text-align:left; padding:10px 12px; font-weight:600;}
+  table.tbl th:first-child{border-radius:10px 0 0 0;}
+  table.tbl th:last-child{border-radius:0 10px 0 0;}
+  table.tbl td{padding:10px 12px; border-bottom:1px solid var(--paper-line); vertical-align:top;}
+  table.tbl tr:nth-child(even) td{background:rgba(233,205,133,.10);}
+
+  .examplebox{background:var(--deep); color:var(--paper); border-radius:14px; padding:16px 20px; margin:18px 0;}
+  .examplebox .lbl{font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--gold-light); margin-bottom:8px;}
+  .examplebox p{margin:4px 0; line-height:1.7;}
+  .examplebox .my{font-family:'Fraunces',serif; font-style:italic; color:#fff;}
+  .examplebox .tt{color:rgba(251,243,225,.75); font-size:.9rem;}
+
+  /* ---------- nav footer ---------- */
+  .pagefoot{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:30px;}
+  .navbtn{
+    all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+    background:var(--deep); color:var(--paper); padding:11px 20px; border-radius:999px;
+    font-size:.88rem; font-weight:600; transition:transform .15s, background .15s;
+  }
+  .navbtn:hover{background:var(--deep2); transform:translateY(-1px);}
+  .navbtn.ghost{background:transparent; color:var(--deep); border:1.5px solid var(--paper-line);}
+  .navbtn.ghost:hover{background:var(--paper2);}
+  .navbtn[disabled]{opacity:.35; pointer-events:none;}
+  .pagecount{font-size:.78rem; color:var(--ink-soft); font-variant-numeric:tabular-nums;}
+
+  /* ---------- TOC page ---------- */
+  .toclist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column;}
+  .toclist li{border-bottom:1px dashed var(--paper-line);}
+  .toclist button{
+    all:unset; cursor:pointer; width:100%; display:flex; align-items:center; gap:16px;
+    padding:16px 4px; transition:padding-left .15s;
+  }
+  .toclist button:hover{padding-left:12px;}
+  .toclist .idx{font-family:'Chonburi'; color:var(--gold); font-size:1.1rem; width:30px; flex:none;}
+  .toclist .lbl{flex:1;}
+  .toclist .lbl b{display:block; color:var(--deep); font-size:1rem;}
+  .toclist .lbl span{display:block; color:var(--ink-soft); font-size:.8rem; margin-top:2px;}
+  .toclist .pg{font-size:.78rem; color:var(--ink-soft);}
+
+  /* ---------- cover ---------- */
+  .cover{
+    background: linear-gradient(180deg, var(--deep) 0%, var(--deep2) 60%, var(--deep) 100%);
+    border-radius:22px; box-shadow:var(--shadow); color:var(--paper);
+    padding:clamp(40px,7vw,80px) clamp(24px,6vw,60px); text-align:center; position:relative; overflow:hidden;
+  }
+  .cover .ring{width:96px; height:96px; margin:0 auto 22px;}
+  .cover .kicker{font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-light); margin-bottom:14px;}
+  .cover h1{font-family:'Chonburi'; font-size:clamp(2.1rem,6vw,3.4rem); margin:0 0 10px; line-height:1.15;}
+  .cover .my-title{font-family:'Fraunces',serif; font-style:italic; font-weight:600; color:var(--gold-light); font-size:clamp(1.1rem,2.6vw,1.5rem); margin-bottom:22px;}
+  .cover p.desc{max-width:46ch; margin:0 auto 30px; color:rgba(251,243,225,.82); line-height:1.8;}
+  .cover .startbtn{
+    all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:10px;
+    background:var(--gold); color:var(--deep3); font-weight:700; padding:14px 30px; border-radius:999px;
+    font-size:.95rem; transition:transform .15s, background .15s;
+  }
+  .cover .startbtn:hover{background:var(--gold-light); transform:translateY(-2px);}
+  .cover-strip{position:absolute; left:0; right:0;}
+  .cover-strip.top{top:0;} .cover-strip.bot{bottom:0; transform:rotate(180deg);}
+  .cover-strip svg{width:100%; height:16px; opacity:.55;}
+  .cover .petals{position:absolute; inset:0; pointer-events:none; opacity:.14;}
+
+  /* ---------- quiz ---------- */
+  .qgroup{margin:26px 0;}
+  .qgroup-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;}
+  .qgroup-head h3{font-family:'Chonburi'; font-size:1.05rem; color:var(--deep); margin:0;}
+  .scorepill{font-size:.76rem; background:var(--paper2); border:1px solid var(--paper-line); color:var(--deep2); padding:5px 12px; border-radius:999px; font-weight:600; white-space:nowrap;}
+
+  .qcard{background:#fff; border:1px solid var(--paper-line); border-radius:16px; padding:18px 20px 20px; margin-bottom:16px;}
+  .qcard .qtop{display:flex; gap:12px; align-items:flex-start; margin-bottom:12px;}
+  .qcard .qnum{font-family:'Chonburi'; color:var(--gold); font-size:1rem; flex:none; width:24px; padding-top:2px;}
+  .qcard .qprompt{flex:1; font-size:.98rem; color:var(--ink); line-height:1.6;}
+  .qcard .qprompt .my{color:var(--deep2);}
+
+  .opts{display:flex; flex-wrap:wrap; gap:10px; margin-left:36px;}
+  .opt{
+    all:unset; cursor:pointer; font-family:'Fraunces',serif; font-style:italic; font-weight:600;
+    background:var(--paper2); border:1.5px solid var(--paper-line); color:var(--deep);
+    padding:9px 16px; border-radius:11px; font-size:.94rem; transition:all .12s;
+  }
+  .opt:hover{border-color:var(--gold); transform:translateY(-1px);}
+  .opt.correct{background:var(--ok-bg); border-color:var(--ok); color:#1d5942;}
+  .opt.wrong{background:var(--brick-bg); border-color:var(--brick); color:#8a3620;}
+  .opt.dim{opacity:.45; pointer-events:none;}
+  .opt[disabled]{pointer-events:none;}
+
+  .hintbtn{
+    all:unset; cursor:pointer; margin-left:36px; margin-top:10px; display:inline-flex; align-items:center; gap:6px;
+    font-size:.78rem; color:var(--gold); font-weight:700; border-bottom:1px dotted var(--gold); padding-bottom:1px;
+  }
+  .hintbtn:hover{color:#a87c26;}
+  .hintbox{
+    display:none; margin:10px 0 0 36px; background:#fbf6e8; border:1px dashed var(--gold-light);
+    border-radius:10px; padding:10px 14px; font-size:.85rem; color:var(--ink-soft);
+  }
+  .hintbox.show{display:block;}
+
+  .feedback{
+    display:none; margin:12px 0 0 36px; border-radius:12px; padding:12px 16px; font-size:.88rem; line-height:1.65;
+  }
+  .feedback.show{display:block;}
+  .feedback.correct{background:var(--ok-bg); border:1px solid var(--ok-line); color:#1d5942;}
+  .feedback.wrong{background:var(--brick-bg); border:1px solid var(--brick-line); color:#8a3620;}
+  .feedback b{font-family:'Sarabun';}
+
+  .fill{width:100%; margin-left:0;}
+  .qcard.fill .opts{margin-left:36px;}
+
+  .summarybox{
+    margin-top:8px; background:var(--deep); color:var(--paper); border-radius:14px; padding:16px 20px;
+    display:flex; align-items:center; gap:14px; font-size:.9rem;
+  }
+  .summarybox svg{width:26px; height:26px; flex:none;}
+
+  /* answer key */
+  .keylist{list-style:none; margin:0; padding:0; display:grid; gap:8px;}
+  .keylist li{display:flex; gap:10px; align-items:baseline; background:#fff; border:1px solid var(--paper-line); border-radius:10px; padding:10px 14px; font-size:.9rem;}
+  .keylist .q{color:var(--ink-soft); min-width:150px;}
+  .keylist .a{font-family:'Fraunces'; font-style:italic; font-weight:600; color:var(--ok);}
+  .keysection h3{font-family:'Chonburi'; font-size:1rem; color:var(--deep); margin:26px 0 10px;}
+</style>
+</head>
+<body>
+
+<svg id="sprite" aria-hidden="true">
+  <defs>
+    <pattern id="batik" width="60" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7 Q7.5 0 15 7 T30 7 T45 7 T60 7" stroke="#c99a3b" stroke-width="2" fill="none"/>
+      <circle cx="7.5" cy="7" r="1.6" fill="#c99a3b"/>
+      <circle cx="22.5" cy="7" r="1.6" fill="#c99a3b"/>
+      <circle cx="37.5" cy="7" r="1.6" fill="#c99a3b"/>
+      <circle cx="52.5" cy="7" r="1.6" fill="#c99a3b"/>
+    </pattern>
+    <pattern id="batikDark" width="60" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7 Q7.5 0 15 7 T30 7 T45 7 T60 7" stroke="#0d3733" stroke-width="2" fill="none"/>
+      <circle cx="7.5" cy="7" r="1.6" fill="#0d3733"/>
+      <circle cx="22.5" cy="7" r="1.6" fill="#0d3733"/>
+      <circle cx="37.5" cy="7" r="1.6" fill="#0d3733"/>
+      <circle cx="52.5" cy="7" r="1.6" fill="#0d3733"/>
+    </pattern>
+    <symbol id="hibiscus" viewBox="0 0 100 100">
+      <g fill="#e9cd85">
+        <ellipse cx="50" cy="28" rx="14" ry="22" transform="rotate(0 50 50)"/>
+        <ellipse cx="50" cy="28" rx="14" ry="22" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="28" rx="14" ry="22" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="28" rx="14" ry="22" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="28" rx="14" ry="22" transform="rotate(288 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="8" fill="#c99a3b"/>
+      <line x1="50" y1="50" x2="50" y2="88" stroke="#c99a3b" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 24 24">
+      <path d="M4 20c0-9 6-15 16-16-1 10-7 16-16 16z" fill="#c99a3b"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill="#2f7a63"/>
+      <path d="M7 12.5l3 3 7-7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ================= RAIL ================= -->
+  <nav class="rail">
+    <div class="rail-brand">
+      <svg><use href="#hibiscus"/></svg>
+      <div>
+        <div class="t1">Kata Nama</div>
+        <div class="t2">คู่มือไวยากรณ์มลายู</div>
+      </div>
+    </div>
+    <div class="rail-strip"><svg viewBox="0 0 600 14" preserveAspectRatio="none"><rect width="600" height="14" fill="url(#batik)"/></svg></div>
+
+    <ul class="rail-nav" id="railNav">
+      <div class="grp-label">เริ่มต้น</div>
+      <li><button data-page="cover"><span class="n">·</span>หน้าปก</button></li>
+      <li><button data-page="toc"><span class="n">·</span>สารบัญ</button></li>
+      <div class="grp-label">เนื้อหา</div>
+      <li><button data-page="intro"><span class="n">1</span>Kata Nama คืออะไร</button></li>
+      <li><button data-page="ch1"><span class="n">2</span>Kata Nama Khas</button></li>
+      <li><button data-page="ch2"><span class="n">3</span>Kata Nama Am</button></li>
+      <li><button data-page="ch3"><span class="n">4</span>สรรพนามบุรุษ</button></li>
+      <li><button data-page="ch4"><span class="n">5</span>สรรพนามชนิดอื่น</button></li>
+      <li><button data-page="ch5"><span class="n">6</span>รูปแบบคำนาม</button></li>
+      <div class="grp-label">ฝึกฝน</div>
+      <li><button data-page="ex1"><span class="n">7</span>แบบฝึกหัดท้ายบท</button></li>
+      <li><button data-page="ex2"><span class="n">8</span>ฝึกเสริม: ผัก-ผลไม้</button></li>
+      <li><button data-page="key"><span class="n">9</span>เฉลยแบบฝึกหัด</button></li>
+    </ul>
+
+    <div class="rail-foot">Malay Grammar Series<br>เรียบเรียงจากคู่มือ Kata Nama เพื่อผู้เริ่มต้น</div>
+  </nav>
+
+  <!-- ================= STAGE ================= -->
+  <main class="stage"><div class="stage-inner" id="stageInner">
+
+    <!-- COVER -->
+    <section class="page active" id="page-cover">
+      <div class="cover">
+        <div class="cover-strip top"><svg viewBox="0 0 600 16" preserveAspectRatio="none"><rect width="600" height="16" fill="url(#batik)"/></svg></div>
+        <svg class="ring"><use href="#hibiscus"/></svg>
+        <div class="kicker">Malay Grammar Series</div>
+        <h1>คู่มือไวยากรณ์มลายู</h1>
+        <div class="my-title">Kata Nama — คำนามในภาษามลายู</div>
+        <p class="desc">เรียนรู้โครงสร้าง ชนิด และการใช้งานคำนามในภาษามลายูอย่างเป็นระบบ อธิบายละเอียด เข้าใจง่าย พร้อมแบบฝึกหัดโต้ตอบและเฉลยท้ายเล่ม เหมาะสำหรับผู้เริ่มเรียนและผู้ต้องการทบทวนความรู้</p>
+        <button class="startbtn" onclick="goTo('toc')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0d3733" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          เริ่มเรียนรู้
+        </button>
+        <div class="cover-strip bot"><svg viewBox="0 0 600 16" preserveAspectRatio="none"><rect width="600" height="16" fill="url(#batik)"/></svg></div>
+      </div>
+    </section>
+
+    <!-- TOC -->
+    <section class="page" id="page-toc">
+      <div class="card">
+        <div class="card-band"><svg viewBox="0 0 600 13" preserveAspectRatio="none"><rect width="600" height="13" fill="url(#batik)"/></svg></div>
+        <div class="card-pad">
+          <p class="eyebrow">Kandungan</p>
+          <h1 class="pagetitle">สารบัญ</h1>
+          <p class="lede">กดหัวข้อเพื่อไปยังหน้านั้นได้ทันที</p>
+          <ul class="toclist">
+            <li><button onclick="goTo('intro')"><span class="idx">1</span><span class="lbl"><b>Kata Nama คืออะไร?</b><span>ความหมายและภาพรวม</span></span><span class="pg">หน้า 1</span></button></li>
+            <li><button onclick="goTo('ch1')"><span class="idx">2</span><span class="lbl"><b>Kata Nama Khas</b><span>คำนามเฉพาะ / เฉพาะเจาะจง</span></span><span class="pg">หน้า 2</span></button></li>
+            <li><button onclick="goTo('ch2')"><span class="idx">3</span><span class="lbl"><b>Kata Nama Am</b><span>คำนามทั่วไป</span></span><span class="pg">หน้า 3</span></button></li>
+            <li><button onclick="goTo('ch3')"><span class="idx">4</span><span class="lbl"><b>Kata Ganti Nama Diri</b><span>คำสรรพนามบุรุษที่ 1–3</span></span><span class="pg">หน้า 4</span></button></li>
+            <li><button onclick="goTo('ch4')"><span class="idx">5</span><span class="lbl"><b>Kata Ganti Nama อื่น ๆ</b><span>ชี้เฉพาะ · คำถาม · ไม่แน่นอน</span></span><span class="pg">หน้า 5</span></button></li>
+            <li><button onclick="goTo('ch5')"><span class="idx">6</span><span class="lbl"><b>Bentuk Kata Nama</b><span>รูปแบบการสร้างคำนาม 4 แบบ</span></span><span class="pg">หน้า 6</span></button></li>
+            <li><button onclick="goTo('ex1')"><span class="idx">7</span><span class="lbl"><b>แบบฝึกหัดท้ายบท</b><span>3 ตอน พร้อมคำใบ้และผลตอบกลับ</span></span><span class="pg">หน้า 7</span></button></li>
+            <li><button onclick="goTo('ex2')"><span class="idx">8</span><span class="lbl"><b>ฝึกเสริม: ผัก & ผลไม้</b><span>Buah-buahan vs Sayur-sayuran · 2 ตอน</span></span><span class="pg">หน้า 8</span></button></li>
+            <li><button onclick="goTo('key')"><span class="idx">9</span><span class="lbl"><b>เฉลยแบบฝึกหัด</b><span>Kunci Jawapan</span></span><span class="pg">หน้า 9</span></button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pagefoot"><span></span><button class="navbtn" onclick="goTo('intro')">ไปหน้าถัดไป →</button></div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="page" id="page-intro">
+      <div class="card">
+        <div class="card-band"><svg viewBox="0 0 600 13" preserveAspectRatio="none"><rect width="600" height="13" fill="url(#batik)"/></svg></div>
+        <div class="card-pad">
+          <p class="eyebrow">บทนำ</p>
+          <h1 class="pagetitle">Kata Nama คืออะไร?</h1>
+          <p class="lede">ปูพื้นฐานก่อนเข้าสู่รายละเอียดแต่ละชนิดของคำนามมลายู</p>
+
+          <p><span class="malay">Kata Nama</span> (คำนาม) คือคำที่ใช้เรียกชื่อ <b>คน</b> (Manusia), <b>สัตว์</b> (Haiwan), <b>สถานที่</b> (Tempat), <b>สิ่งของ</b> (Benda), <b>พืช</b> (Tumbuhan) หรือ <b>ความคิด/แนวคิดนามธรรม</b> (Konsep/Abstrak)</p>
+
+          <h2 class="sub"><svg><use href="#leaf"/></svg>ในภาษามลายู Kata Nama แบ่งออกเป็น 3 ประเภทหลัก</h2>
+          <div class="grid2">
+            <div class="catbox">
+              <h3>1. Kata Nama Khas</h3>
+              <div class="sm">คำนามเฉพาะ / เฉพาะเจาะจง</div>
+              <p style="margin:0; font-size:.88rem;">เช่น <span class="malay">Ali</span>, <span class="malay">Malaysia</span></p>
+            </div>
+            <div class="catbox">
+              <h3>2. Kata Nama Am</h3>
+              <div class="sm">คำนามทั่วไป ไม่เจาะจง</div>
+              <p style="margin:0; font-size:.88rem;">เช่น <span class="malay">orang</span>, <span class="malay">negara</span></p>
+            </div>
+            <div class="catbox">
+              <h3>3. Kata Ganti Nama</h3>
+              <div class="sm">คำสรรพนามที่ใช้แทนคำนาม</div>
+              <p style="margin:0; font-size:.88rem;">เช่น <span class="malay">saya</span>, <span class="malay">ini</span></p>
+            </div>
+            <div class="catbox">
+              <h3>+ Bentuk Kata Nama</h3>
+              <div class="sm">รูปแบบการสร้างคำ 4 แบบ</div>
+              <p style="margin:0; font-size:.88rem;">Tunggal · Terbitan · Majmuk · Ganda</p>
+            </div>
+          </div>
+          <p class="lede" style="margin-top:18px;">ในบทถัดไป เราจะเจาะลึกทีละประเภท พร้อมตัวอย่างประโยคจริงและแบบฝึกหัดท้ายเล่ม</p>
+        </div>
+      </div>
+      <div class="pagefoot"><button class="navbtn ghost" onclick="goTo('toc')">← สารบัญ</button><button class="navbtn" onclick="goTo('ch1')">บทที่ 1: Kata Nama Khas →</button></div>
+    </section>
+
+    <!-- CH1 -->
+    <section class="page" id="page-ch1">
+      <div class="card">
+        <div class="card-band"><svg viewBox="0 0 600 13" preserveAspectRatio="none"><rect width="600" height="13" fill="url(#batik)"/></svg></div>
+        <div class="card-pad">
+          <p class="eyebrow">บทที่ 1</p>
+          <h1 class="pagetitle">Kata Nama Khas <span style="font-family:'Fraunces'; font-style:italic; font-size:.55em; color:var(--ink-soft);">(คำนามเฉพาะ)</span></h1>
+          <p class="lede"><span class="malay">Kata Nama Khas</span> คือคำนามที่ใช้เรียกชื่อเฉพาะเจาะจงของคน สัตว์ สถานที่ ยี่ห้อ หรือสิ่งของ เพื่อไม่ให้สับสนกับสิ่งอื่น</p>
+
+          <div class="examplebox" style="background:var(--brick); margin-bottom:22px;">
+            <div class="lbl" style="color:#f7e2d8;">กฎสำคัญ (Peraturan Penting)</div>
+            <p style="color:#fff;">Kata Nama Khas ต้องขึ้นต้นด้วย <b>ตัวพิมพ์ใหญ่ (Huruf Besar)</b> เสมอ ไม่ว่าจะอยู่ส่วนใดของประโยค</p>
+          </div>
+
+          <h2 class="sub"><svg><use href="#leaf"/></svg>1. Kata Nama Khas Hidup (มีชีวิต)</h2>
+          <table class="tbl">
+            <tr><th style="width:32%">กลุ่ม</th><th>ตัวอย่าง</th></tr>
+            <tr><td>Manusia (คน)</td><td><span class="chip">Cikgu Ahmad</span><span class="chip">Tun Dr. Mahathir</span><span class="chip">Siti Nurhaliza</span></td></tr>
+            <tr><td>Bukan Manusia (สัตว์ที่ถูกตั้งชื่อ)</td><td><span class="chip">Sang Kancil <span class="th">(กระจง)</span></span><span class="chip">Si Comel <span class="th">(ชื่อแมว)</span></span><span class="chip">Sang Harimau <span class="th">(เสือ)</span></span></td></tr>
+          </table>
+
+          <h2 class="sub" style="margin-top:28px;"><svg><use href="#leaf"/></svg>2. Kata Nama Khas Tak Hidup (ไม่มีชีวิต)</h2>
+          <table class="tbl">
+            <tr><th style="width:32%">กลุ่ม</th><th>ตัวอย่าง</th></tr>
+            <tr><td>Tempat (สถานที่)</td><td><span class="chip">Kuala Lumpur</span><span class="chip">Malaysia</span><span class="chip">Universiti Malaya</span><span class="chip">Sungai Pahang</span></td></tr>
+            <tr><td>Benda / Jenama (สิ่งของ/ยี่ห้อ)</td><td><span class="chip">Proton Saga</span><span class="chip">Toyota</span><span class="chip">iPhone</span><span class="chip">Parker</span></td></tr>
+            <tr><td>Hari / Bulan / Bangsa</td><td><span class="chip">Isnin <span class="th">(วันจันทร์)</span></span><span class="chip">Ogos <span class="th">(สิงหาคม)</span></span><span class="chip">Melayu</span></td></tr>
+          </table>
+
+          <div class="examplebox">
+            <div class="lbl">ตัวอย่างประโยค</div>
+            <p class="my">Encik Ahmad bekerja di Kuala Lumpur.</p><p class="tt">นายอาหมัดทำงานที่กัวลาลัมเปอร์</p>
+            <p class="my" style="margin-top:10px;">Kucing itu dinamakan Si Comel.</p><p class="tt">แมวตัวนั้นถูกตั้งชื่อว่า Si Comel</p>
+            <p class="my" style="margin-top:10px;">Kami akan bercuti pada bulan Disember.</p><p class="tt">พวกเราจะไปพักร้อนในเดือนธันวาคม</p>
+          </div>
+        </div>
+      </div>
+      <div class="pagefoot"><button class="navbtn ghost" onclick="goTo('intro')">← บทนำ</button><button class="navbtn" onclick="goTo('ch2')">บทที่ 2: Kata Nama Am →</button></div>
+    </section>
+
+    <!-- CH2 -->
+    <section class="page" id="page-ch2">
+      <div class="card">
+        <div class="card-band"><svg viewBox="0 0 600 13" preserveAspectRatio="none"><rect width="600" height="13" fill="url(#batik)"/></svg></div>
+        <div class="card-pad">
+          <p class="eyebrow">บทที่ 2</p>
+          <h1 class="pagetitle">Kata Nama Am <span style="font-family:'Fraunces'; font-style:italic; font-size:.55em; color:var(--ink-soft);">(คำนามทั่วไป)</span></h1>
+          <p class="lede"><span class="malay">Kata Nama Am</span> คือคำนามที่ใช้เรียกสิ่งต่าง ๆ โดยทั่วไป ไม่ระบุเฉพาะเจาะจง ขึ้นต้นด้วยตัวพิมพ์เล็ก เว้นแต่จะอยู่ต้นประโยค</p>
+
+          <h2 class="sub"><svg><use href="#leaf"/></svg>แบ่งเป็น 2 ประเภทตามลักษณะ</h2>
+          <div class="grid2">
+            <div class="catbox"><h3>Konkrit</h3><div class="sm">รูปธรรม จับต้องได้</div></div>
+            <div class="catbox"><h3>Abstrak</h3><div class="sm">นามธรรม จับต้องไม่ได้</div></div>
+          </div>
+
+          <table class="tbl">
+            <tr><th style="width:26%">หมวด (Konkrit)</th><th>ตัวอย่างคำมลายู</th><th style="width:24%">ความหมายไทย</th></tr>
+            <tr><td>Manusia (คน)</td><td>budak, guru, polis, doktor</td><td>เด็ก, ครู, ตำรวจ, หมอ</td></tr>
+            <tr><td>Haiwan (สัตว์)</td><td>kucing, burung, harimau, ikan</td><td>แมว, นก, เสือ, ปลา</td></tr>
+            <tr><td>Benda (สิ่งของ)</td><td>kereta, meja, buku, telefon</td><td>รถยนต์, โต๊ะ, หนังสือ, โทรศัพท์</td></tr>
+            <tr><td>Tempat (สถานที่)</td><td>sekolah, rumah, bandar, sungai</td><td>โรงเรียน, บ้าน, เมือง, แม่น้ำ</td></tr>
+            <tr><td>Tumbuhan (พืช)</td><td>pokok, bunga, rumput</td><td>ต้นไม้, ดอกไม้, หญ้า</td></tr>
+          </table>
+
+          <table class="tbl" style="margin-top:20px;">
+            <tr><th style="width:26%">หมวด (Abstrak)</th><th>ตัวอย่างคำมลายู</th><th style="width:24%">ความหมายไทย</th></tr>
+            <tr><td>Berbilang (นับ/แยกได้)</td><td>senyuman, cadangan, pendapat</td><td>รอยยิ้ม, ข้อเสนอ, ความคิดเห็น</td></tr>
+            <tr><td>Tak Berbilang (นับไม่ได้)</td><td>kedamaian, keberanian, udara</td><td>ความสงบสุข, ความกล้าหาญ, อากาศ</td></tr>
+          </table>
+
+          <div class="examplebox">
+            <div class="lbl">ตัวอย่างประโยค</div>
+            <p class="my">Kucing itu sedang tidur di bawah meja.</p><p class="tt">แมวตัวนั้นกำลังนอนอยู่ใต้โต๊ะ</p>
+            <p class="my" style="margin-top:10px;">Guru mengajar murid di sekolah.</p><p class="tt">ครูสอนนักเรียนที่โรงเรียน</p>
+            <p class="my" style="margin-top:10px;">Kita perlu menjaga keindahan alam sekitar.</p><p class="tt">เราต้องรักษาความสวยงามของสิ่งแวดล้อม</p>
+          </div>
+        </div>
+      </div>
+      <div class="pagefoot"><button class="navbtn ghost" onclick="goTo('ch1')">← Kata Nama Khas</button><button class="navbtn" onclick="goTo('ch3')">บทที่ 3: สรรพนามบุรุษ →</button></div>
+    </section>
+
+    <!-- CH3 -->
+    <section class="page" id="page-ch3">
+      <div class="card">
+        <div class="card-band"><svg viewBox="0 0 600 13" preserveAspectRatio="none"><rect width="600" height="13" fill="url(#batik)"/></svg></div>
+        <div class="card-pad">
+          <p class="eyebrow">บทที่ 3</p>
+          <h1 class="pagetitle">Kata Ganti Nama <span style="font-family:'Fraunces'; font-style:italic; font-size:.55em; color:var(--ink-soft);">(คำสรรพนามบุรุษ)</span></h1>
+          <p class="lede"><span class="malay">Kata Ganti Nama</span> คือคำที่ใช้แทนคำนาม เพื่อหลีกเลี่ยงการใช้คำนามเดิมซ้ำ ๆ แบ่งออกเป็น 3 บุรุษ</p>
+
+          <h2 class="sub"><svg><use href="#leaf"/></svg>ก. บุรุษที่ 1 (ผู้พูด)</h2>
+          <table class="tbl">
+            <tr><th style="width:22%">คำศัพท์</th><th>การใช้งาน / ความหมาย</th></tr>
+            <tr><td class="malay">Saya</td><td>ใช้ทั่วไปในชีวิตประจำวัน / เป็นทางการ — ฉัน, ผม, ดิฉัน</td></tr>
+            <tr><td class="malay">Aku</td><td>สนิทสนม หรือใช้พูดกับตัวเอง / พระเจ้า — กู, ฉัน, ข้า</td></tr>
+            <tr><td class="malay">Kami</td><td>รวมผู้พูด แต่ไม่รวมผู้ฟัง — พวกเรา</td></tr>
+            <tr><td class="malay">Kita</td><td>รวมทั้งผู้พูดและผู้ฟัง — พวกเราทั้งหมด</td></tr>
+            <tr><td class="malay">Hamba</td><td>บริบทโบราณ / ราชสำนัก — ข้าพระองค์, ข้าเจ้า</td></tr>
+          </table>
+
+          <h2 class="sub" style="margin-top:26px;"><svg><use href="#leaf"/></svg>ข. บุรุษที่ 2 (ผู้ฟัง)</h2>
+          <table class="tbl">
+            <tr><th style="width:22%">คำศัพท์</th><th>การใช้งาน / ความหมาย</th></tr>
+            <tr><td class="malay">Awak / Kamu</td><td>ใช้พูดกับเพื่อน คนสนิท หรือคนอายุน้อยกว่า — คุณ, เธอ</td></tr>
+            <tr><td class="malay">Engkau / Kau</td><td>สนิทสนมมาก — แก, มึง, เธอ</td></tr>
+            <tr><td class="malay">Anda</td><td>สุภาพ เป็นทางการ ใช้ในสื่อ/โฆษณา — ท่าน, คุณ</td></tr>
+            <tr><td class="malay">Kalian</td><td>ใช้เรียกผู้ฟังหลายคน — พวกเธอ, พวกคุณ</td></tr>
+          </table>
+
+          <h2 class="sub" style="margin-top:26px;"><svg><use href="#leaf"/></svg>ค. บุรุษที่ 3 (ผู้ถูกกล่าวถึง)</h2>
+          <table class="tbl">
+            <tr><th style="width:22%">คำศัพท์</th><th>การใช้งาน / ความหมาย</th></tr>
+            <tr><td class="malay">Dia / Ia</td><td>ใช้แทนบุคคลทั่วไป — เขา, เธอ</td></tr>
+            <tr><td class="malay">Beliau</td><td>ใช้แทนบุคคลที่เคารพนับถือ / มีตำแหน่งสูง — ท่าน</td></tr>
+            <tr><td class="malay">Mereka</td><td>ใช้แทนบุคคลหลายคน — พวกเขาทั้งหลาย</td></tr>
+            <tr><td class="malay">Baginda</td><td>ใช้แทนกษัตริย์ / เชื้อพระวงศ์ — พระองค์</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="pagefoot"><button class="navbtn ghost" onclick="goTo('ch2')">← Kata Nama Am</button><button class="navbtn" onclick="goTo('ch4')">บทที่ 4: สรรพนามชนิดอื่น →</button></div>
+    </section>
+
+    <!-- CH4 -->
+    <section class="page" id="page-ch4">
+      <div class="card">
+        <div class="card-band"><svg viewBox="0 0 600 13" preserveAspectRatio="none"><rect width="600" height="13" fill="url(#batik)"/></svg></div>
+        <div class="card-pad">
+          <p class="eyebrow">บทที่ 4</p>
+          <h1 class="pagetitle">Kata Ganti Nama ประเภทอื่น ๆ</h1>
+          <p class="lede">นอกจากบุรุษสรรพนามแล้ว <span class="malay">Kata Ganti Nama</span> ยังมีอีกหลายประเภท</p>
+
+          <h2 class="sub"><svg><use href="#leaf"/></svg>สรรพนามชี้เฉพาะ (Kata Ganti Nama Tunjuk)</h2>
+          <p>ใช้ชี้ตำแหน่งของสิ่งของ สถานที่ หรือเรื่องราว:</p>
+          <table class="tbl">
+            <tr><th style="width:22%">คำศัพท์</th><th>ความหมาย</th></tr>
+            <tr><td class="malay">Ini</td><td>นี้ / นี่ — ชี้สิ่งที่อยู่ใกล้ตัว</td></tr>
+            <tr><td class="malay">Itu</td><td>นั้น / โน่น — ชี้สิ่งที่อยู่ไกลตัว</td></tr>
+          </table>
+          <div class="examplebox">
+            <p class="my">Buku ini sangat menarik.</p><p class="tt">หนังสือเล่มนี้น่าสนใจมาก</p>
+            <p class="my" style="margin-top:10px;">Rumah itu besar.</p><p class="tt">บ้านหลังนั้นใหญ่</p>
+          </div>
+
+          <h2 class="sub" style="margin-top:26px;"><svg><use href="#leaf"/></svg>สรรพนามคำถาม (Kata Ganti Nama Penanya)</h2>
+          <table class="tbl">
+            <tr><th style="width:22%">คำศัพท์</th><th>ความหมาย</th></tr>
+            <tr><td class="malay">Apa</td><td>อะไร (ใช้กับสิ่งของ, สัตว์)</td></tr>
+            <tr><td class="malay">Siapa</td><td>ใคร (ใช้กับคน)</td></tr>
+            <tr><td class="malay">Mana</td><td>ไหน / ที่ไหน (สถานที่หรือการเลือก)</td></tr>
+          </table>
+
+          <h2 class="sub" style="margin-top:26px;"><svg><use href="#leaf"/></svg>สรรพนามไม่แน่นอน (Kata Ganti Nama Tak Tentu)</h2>
+          <table class="tbl">
+            <tr><th style="width:22%">คำศัพท์</th><th>ความหมาย</th></tr>
+            <tr><td class="malay">Apa-apa</td><td>อะไรก็ตาม / อะไรก็ช่าง</td></tr>
+            <tr><td class="malay">Siapa-siapa / Sesiapa</td><td>ใครก็ตาม / ใครก็ได้</td></tr>
+            <tr><td class="malay">Mana-mana</td><td>ที่ไหนก็ได้ / อันไหนก็ได้</td></tr>
+          </table>
+
+          <div class="divider"></div>
+          <h2 class="sub"><svg><use href="#leaf"/></svg>ตารางสรุปโครงสร้าง Kata Nama หลัก</h2>
+          <table class="tbl">
+            <tr><th>ประเภท</th><th>คำอธิบายสั้น</th><th>ตัวอย่างคำศัพท์</th></tr>
+            <tr><td>Kata Nama Khas</td><td>ชื่อเฉพาะ ขึ้นต้นตัวพิมพ์ใหญ่</td><td class="malay">Ali, Malaysia, Honda</td></tr>
+            <tr><td>Kata Nama Am</td><td>ชื่อทั่วไป ขึ้นต้นตัวพิมพ์เล็ก</td><td class="malay">orang, negara, kereta</td></tr>
+            <tr><td>Kata Ganti Nama</td><td>คำใช้แทนคำนาม</td><td class="malay">saya, ini, siapa, apa-apa</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="pagefoot"><button class="navbtn ghost" onclick="goTo('ch3')">← สรรพนามบุรุษ</button><button class="navbtn" onclick="goTo('ch5')">บทที่ 5: รูปแบบคำนาม →</button></div>
+    </section>
+
+    <!-- CH5 -->
+    <section class="page" id="page-ch5">
+      <div class="card">
+        <div class="card-band"><svg viewBox="0 0 600 13" preserveAspectRatio="none"><rect width="600" height="13" fill="url(#batik)"/></svg></div>
+        <div class="card-pad">
+          <p class="eyebrow">บทที่ 5</p>
+          <h1 class="pagetitle">Bentuk Kata Nama <span style="font-family:'Fraunces'; font-style:italic; font-size:.55em; color:var(--ink-soft);">(รูปแบบการสร้างคำนาม)</span></h1>
+          <p class="lede">คำนามในภาษามลายูแบ่งตามรูปแบบการสร้างคำได้ 4 แบบหลัก</p>
+
+          <div class="catbox" style="margin-bottom:14px;">
+            <h3>1. Kata Nama Tunggal — คำนามรากศัพท์ / คำเดี่ยว</h3>
+            <p class="sm" style="margin-bottom:8px;">ไม่ผ่านการเติมอุปสรรค/ปัจจัย หรือการซ้ำคำ</p>
+            <p style="margin:0;"><span class="chip">rumah <span class="th">บ้าน</span></span><span class="chip">air <span class="th">น้ำ</span></span><span class="chip">pokok <span class="th">ต้นไม้</span></span></p>
+          </div>
+
+          <div class="catbox" style="margin-bottom:14px;">
+            <h3>2. Kata Nama Terbitan — คำนามสนธิ / คำเติมคำ</h3>
+            <p class="sm" style="margin-bottom:8px;">เกิดจากการเติม Afiks (Imbuhan) หน้าคำ หลังคำ หรือทั้งสองข้าง</p>
+            <p style="margin:0 0 6px;"><span class="malay">pe-</span> + <span class="malay">ajar</span> = <span class="malay">pelajar</span> <span class="th">(นักเรียน)</span></p>
+            <p style="margin:0;"><span class="chip">pembacaan <span class="th">การอ่าน</span></span><span class="chip">kebaikan <span class="th">ความดี</span></span><span class="chip">makanan <span class="th">อาหาร</span></span></p>
+          </div>
+
+          <div class="catbox" style="margin-bottom:14px;">
+            <h3>3. Kata Nama Majmuk — คำนามประสม</h3>
+            <p class="sm" style="margin-bottom:8px;">นำคำนามตั้งแต่ 2 คำขึ้นมารวมกันเกิดความหมายใหม่</p>
+            <p style="margin:0 0 6px;"><span class="malay">kereta</span> + <span class="malay">api</span> = <span class="malay">kereta api</span> <span class="th">(รถไฟ)</span></p>
+            <p style="margin:0 0 6px;"><span class="malay">jam</span> + <span class="malay">tangan</span> = <span class="malay">jam tangan</span> <span class="th">(นาฬิกาข้อมือ)</span></p>
+            <p style="margin:0; font-size:.85rem; color:var(--ink-soft);">กรณีพิเศษเขียนติดกัน เช่น <span class="malay">pesuruhjaya</span> (ผู้ตรวจการ), <span class="malay">kakitangan</span> (บุคลากร)</p>
+          </div>
+
+          <div class="catbox">
+            <h3>4. Kata Nama Ganda — คำนามซ้ำ</h3>
+            <p class="sm" style="margin-bottom:8px;">ซ้ำคำเพื่อแสดงพหูพจน์หรือประเภทต่าง ๆ</p>
+            <p style="margin:0;"><span class="chip">buku-buku <span class="th">หนังสือหลายเล่ม</span></span><span class="chip">budak-budak <span class="th">เด็ก ๆ</span></span><span class="chip">sayur-mayur <span class="th">ผักหลากชนิด (ซ้ำเปลี่ยนเสียง)</span></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="pagefoot"><button class="navbtn ghost" onclick="goTo('ch4')">← สรรพนามชนิดอื่น</button><button class="navbtn" onclick="goTo('ex1')">ไปทำแบบฝึกหัด →</button></div>
+    </section>
+
+    <!-- EX1 -->
+    <section class="page" id="page-ex1">
+      <div class="card">
+        <div class="card-band"><svg viewBox="0 0 600 13" preserveAspectRatio="none"><rect width="600" height="13" fill="url(#batik)"/></svg></div>
+        <div class="card-pad">
+          <p class="eyebrow">Latihan Pengukuhan</p>
+          <h1 class="pagetitle">แบบฝึกหัดท้ายบท</h1>
+          <p class="lede">ทบทวนความรู้เรื่อง Kata Nama — กดที่คำตอบ แล้วดูผลตอบกลับทันที มีปุ่ม "คำใบ้" ให้กดดูได้ทุกข้อ</p>
+
+          <div class="qgroup" id="grpA">
+            <div class="qgroup-head"><h3>ตอนที่ 1 — เลือกประเภทของ Kata Nama</h3><span class="scorepill" id="scoreA">0 / 5 ถูก</span></div>
+            <p class="lede" style="margin-bottom:14px;">ระบุว่าคำต่อไปนี้เป็น <b>Kata Nama Khas</b> หรือ <b>Kata Nama Am</b></p>
+            <div id="mountA"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="qgroup" id="grpB">
+            <div class="qgroup-head"><h3>ตอนที่ 2 — เติมคำสรรพนามที่ถูกต้อง</h3><span class="scorepill" id="scoreB">0 / 5 ถูก</span></div>
+            <p class="lede" style="margin-bottom:14px;">เลือกคำสรรพนามเติมลงในช่องว่างจาก: <span class="malay">Saya, Beliau, Mereka, Kita, Baginda</span></p>
+            <div id="mountB"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="qgroup" id="grpC">
+            <div class="qgroup-head"><h3>ตอนที่ 3 — ระบุรูปแบบคำนาม</h3><span class="scorepill" id="scoreC">0 / 4 ถูก</span></div>
+            <p class="lede" style="margin-bottom:14px;">ระบุว่าคำต่อไปนี้เป็น <span class="malay">Tunggal, Terbitan, Majmuk</span> หรือ <span class="malay">Ganda</span></p>
+            <div id="mountC"></div>
+          </div>
+
+          <div class="summarybox"><svg><use href="#check"/></svg><span>ทำครบทุกข้อแล้วลองไปดูเฉลยที่หน้า "เฉลยแบบฝึกหัด" เพื่อตรวจทานอีกครั้ง</span></div>
+        </div>
+      </div>
+      <div class="pagefoot"><button class="navbtn ghost" onclick="goTo('ch5')">← รูปแบบคำนาม</button><button class="navbtn" onclick="goTo('ex2')">ฝึกเสริม: ผัก-ผลไม้ →</button></div>
+    </section>
+
+    <!-- EX2 -->
+    <section class="page" id="page-ex2">
+      <div class="card">
+        <div class="card-band"><svg viewBox="0 0 600 13" preserveAspectRatio="none"><rect width="600" height="13" fill="url(#batik)"/></svg></div>
+        <div class="card-pad">
+          <p class="eyebrow">Latihan Tambahan</p>
+          <h1 class="pagetitle">ฝึกเสริม: Buah-buahan vs Sayur-sayuran</h1>
+          <p class="lede">แบบฝึกหัดเสริมคำศัพท์ Kata Nama Am หมวด "อาหาร" — ฝึกแยกแยะ <b>ผลไม้ (Buah-buahan)</b> และ <b>ผัก (Sayur-sayuran)</b> จำนวน 2 ตอน</p>
+
+          <div class="qgroup" id="grpD">
+            <div class="qgroup-head"><h3>ตอนที่ 1 — เลือกคำตอบเดี่ยว</h3><span class="scorepill" id="scoreD">0 / 4 ถูก</span></div>
+            <div id="mountD"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="qgroup" id="grpE">
+            <div class="qgroup-head"><h3>ตอนที่ 2 — เลือกคู่คำที่อยู่หมวดเดียวกัน</h3><span class="scorepill" id="scoreE">0 / 4 ถูก</span></div>
+            <div id="mountE"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pagefoot"><button class="navbtn ghost" onclick="goTo('ex1')">← แบบฝึกหัดท้ายบท</button><button class="navbtn" onclick="goTo('key')">ดูเฉลยทั้งหมด →</button></div>
+    </section>
+
+    <!-- KEY -->
+    <section class="page" id="page-key">
+      <div class="card">
+        <div class="card-band"><svg viewBox="0 0 600 13" preserveAspectRatio="none"><rect width="600" height="13" fill="url(#batik)"/></svg></div>
+        <div class="card-pad">
+          <p class="eyebrow">Kunci Jawapan</p>
+          <h1 class="pagetitle">เฉลยแบบฝึกหัด</h1>
+          <p class="lede">สรุปคำตอบทั้งหมดไว้ตรวจทานอีกครั้งหลังทำแบบฝึกหัด</p>
+
+          <div class="keysection">
+            <h3>ตอนที่ 1 — ประเภทของ Kata Nama</h3>
+            <ul class="keylist">
+              <li><span class="q">1. Sekolah Dato' Abdul Razak</span><span class="a">→ Kata Nama Khas</span></li>
+              <li><span class="q">2. kereta</span><span class="a">→ Kata Nama Am</span></li>
+              <li><span class="q">3. Si Comel</span><span class="a">→ Kata Nama Khas</span></li>
+              <li><span class="q">4. bandar</span><span class="a">→ Kata Nama Am</span></li>
+              <li><span class="q">5. Pulau Langkawi</span><span class="a">→ Kata Nama Khas</span></li>
+            </ul>
+          </div>
+
+          <div class="keysection">
+            <h3>ตอนที่ 2 — เติมคำสรรพนาม</h3>
+            <ul class="keylist">
+              <li><span class="q">1. "___ akan belajar bersungguh-sungguh," kata Ali...</span><span class="a">→ Saya</span></li>
+              <li><span class="q">2. Sultan Abdullah... ___ sangat dikasihi rakyat.</span><span class="a">→ Baginda</span></li>
+              <li><span class="q">3. Murid-murid sedang bermain... ___ kelihatan gembira.</span><span class="a">→ Mereka</span></li>
+              <li><span class="q">4. "Sebagai warga Malaysia, ___ mestilah bersatu padu"</span><span class="a">→ Kita</span></li>
+              <li><span class="q">5. Perdana Menteri telah merasmikan majlis itu. ___...</span><span class="a">→ Beliau</span></li>
+            </ul>
+          </div>
+
+          <div class="keysection">
+            <h3>ตอนที่ 3 — รูปแบบคำนาม</h3>
+            <ul class="keylist">
+              <li><span class="q">1. buku-buku</span><span class="a">→ Kata Nama Ganda</span></li>
+              <li><span class="q">2. kereta api</span><span class="a">→ Kata Nama Majmuk</span></li>
+              <li><span class="q">3. pelajar</span><span class="a">→ Kata Nama Terbitan</span></li>
+              <li><span class="q">4. meja</span><span class="a">→ Kata Nama Tunggal</span></li>
+            </ul>
+          </div>
+
+          <div class="keysection">
+            <h3>ฝึกเสริม — Buah-buahan / Sayur-sayuran</h3>
+            <ul class="keylist">
+              <li><span class="q">1. sayur-sayuran?</span><span class="a">→ tomato</span></li>
+              <li><span class="q">2. buah-buahan?</span><span class="a">→ epal</span></li>
+              <li><span class="q">3. buah-buahan?</span><span class="a">→ pisang</span></li>
+              <li><span class="q">4. buah-buahan?</span><span class="a">→ tembikai</span></li>
+              <li><span class="q">5. คู่ buah-buahan ทั้งคู่</span><span class="a">→ pisang &amp; mangga</span></li>
+              <li><span class="q">6. คู่ sayur-sayuran ทั้งคู่</span><span class="a">→ bayam &amp; kubis</span></li>
+              <li><span class="q">7. คู่ buah-buahan ทั้งคู่</span><span class="a">→ tembikai &amp; betik</span></li>
+              <li><span class="q">8. คู่ sayur-sayuran ทั้งคู่</span><span class="a">→ tomato &amp; timun</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="pagefoot"><button class="navbtn ghost" onclick="goTo('ex2')">← ฝึกเสริม</button><button class="navbtn" onclick="goTo('cover')">กลับหน้าปก</button></div>
+    </section>
+
+  </div></main>
+</div>
+
+<script>
+/* ================= navigation ================= */
+const pageOrder = ["cover","toc","intro","ch1","ch2","ch3","ch4","ch5","ex1","ex2","key"];
+function goTo(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page-"+id).classList.add("active");
+  document.querySelectorAll(".rail-nav button").forEach(b=>b.classList.toggle("active", b.dataset.page===id));
+  document.getElementById("stageInner").scrollIntoView({behavior:"instant", block:"start"});
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.querySelectorAll(".rail-nav button").forEach(b=>b.addEventListener("click", ()=>goTo(b.dataset.page)));
+goTo("cover");
+
+/* ================= generic MCQ engine ================= */
+function renderQuiz(mountId, scoreId, questions){
+  const mount = document.getElementById(mountId);
+  let correctCount = 0;
+  const doneFlags = new Array(questions.length).fill(false);
+
+  function updateScore(){
+    document.getElementById(scoreId).textContent = correctCount + " / " + questions.length + " ถูก";
+  }
+
+  questions.forEach((q, qi)=>{
+    const card = document.createElement("div");
+    card.className = "qcard";
+    card.innerHTML = `
+      <div class="qtop">
+        <span class="qnum">${qi+1}</span>
+        <span class="qprompt">${q.prompt}</span>
+      </div>
+      <div class="opts"></div>
+      ${q.hint ? '<button class="hintbtn" type="button">💡 ดูคำใบ้</button><div class="hintbox">'+q.hint+'</div>' : ''}
+      <div class="feedback"></div>
+    `;
+    const optsWrap = card.querySelector(".opts");
+    const fb = card.querySelector(".feedback");
+
+    q.options.forEach((opt)=>{
+      const btn = document.createElement("button");
+      btn.className = "opt";
+      btn.type = "button";
+      btn.textContent = opt.text;
+      btn.addEventListener("click", ()=>{
+        if(doneFlags[qi]) { /* allow retry unless already correct */ }
+        optsWrap.querySelectorAll(".opt").forEach(o=>o.classList.remove("correct","wrong"));
+        fb.classList.remove("correct","wrong");
+        if(opt.correct){
+          btn.classList.add("correct");
+          fb.classList.add("show","correct");
+          fb.innerHTML = "🟢 " + opt.feedback;
+          if(!doneFlags[qi]){ doneFlags[qi] = true; correctCount++; updateScore(); }
+        } else {
+          btn.classList.add("wrong");
+          fb.classList.add("show","wrong");
+          fb.innerHTML = "🔴 " + opt.feedback;
+        }
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    const hbtn = card.querySelector(".hintbtn");
+    if(hbtn){
+      const hbox = card.querySelector(".hintbox");
+      hbtn.addEventListener("click", ()=>{
+        hbox.classList.toggle("show");
+        hbtn.textContent = hbox.classList.contains("show") ? "💡 ซ่อนคำใบ้" : "💡 ดูคำใบ้";
+      });
+    }
+
+    mount.appendChild(card);
+  });
+  updateScore();
+}
+
+/* ---------- Exercise 1 · Part A: Khas vs Am ---------- */
+renderQuiz("mountA","scoreA",[
+  { prompt:'<span class="malay">Sekolah Dato\' Abdul Razak</span>',
+    hint:"สังเกตว่าคำนี้ขึ้นต้นด้วยตัวพิมพ์ใหญ่ทุกคำ และเจาะจงถึงโรงเรียนแห่งเดียวหรือไม่",
+    options:[
+      {text:"Kata Nama Khas", correct:true, feedback:"ถูกต้อง! เป็นชื่อเฉพาะของโรงเรียนแห่งหนึ่ง (มีชื่อ Dato' Abdul Razak ต่อท้าย) จึงขึ้นต้นด้วยตัวพิมพ์ใหญ่ทุกคำและเป็น Kata Nama Khas"},
+      {text:"Kata Nama Am", correct:false, feedback:"ยังไม่ถูก! คำนี้เจาะจงถึงโรงเรียนแห่งเดียวโดยมีชื่อบุคคลต่อท้าย (Dato' Abdul Razak) จึงเป็น Kata Nama Khas ไม่ใช่ Am"}
+    ]},
+  { prompt:'<span class="malay">kereta</span>',
+    hint:"คำนี้หมายถึง 'รถยนต์' โดยทั่วไป ไม่ได้ระบุยี่ห้อหรือรุ่นใดรุ่นหนึ่ง",
+    options:[
+      {text:"Kata Nama Khas", correct:false, feedback:"ยังไม่ถูก! kereta ไม่ได้ระบุยี่ห้อหรือรุ่นเฉพาะ (เช่น Proton Saga) จึงเป็นคำนามทั่วไป (Am) ไม่ใช่ Khas"},
+      {text:"Kata Nama Am", correct:true, feedback:"ถูกต้อง! kereta คือคำเรียกรถยนต์โดยทั่วไป ไม่เจาะจงยี่ห้อหรือรุ่น จึงเป็น Kata Nama Am"}
+    ]},
+  { prompt:'<span class="malay">Si Comel</span> <span style="font-weight:400; color:var(--ink-soft);">(จากประโยค Kucing itu dinamakan Si Comel)</span>',
+    hint:"นี่คือชื่อที่ตั้งให้กับสัตว์เลี้ยงตัวหนึ่งโดยเฉพาะ",
+    options:[
+      {text:"Kata Nama Khas", correct:true, feedback:"ถูกต้อง! Si Comel เป็นชื่อเฉพาะที่ตั้งให้แมวตัวหนึ่ง จัดเป็น Kata Nama Khas Hidup (Bukan Manusia)"},
+      {text:"Kata Nama Am", correct:false, feedback:"ยังไม่ถูก! Si Comel ไม่ใช่คำเรียกแมวทั่วไป (นั่นคือ kucing) แต่เป็นชื่อเฉพาะของแมวตัวหนึ่ง จึงเป็น Kata Nama Khas"}
+    ]},
+  { prompt:'<span class="malay">bandar</span>',
+    hint:"คำนี้แปลว่า 'เมือง' โดยทั่วไป ไม่ได้ระบุชื่อเมืองใดเมืองหนึ่ง",
+    options:[
+      {text:"Kata Nama Khas", correct:false, feedback:"ยังไม่ถูก! bandar แปลว่าเมืองทั่วไป หากจะเป็น Khas ต้องระบุชื่อเมือง เช่น Kuala Lumpur"},
+      {text:"Kata Nama Am", correct:true, feedback:"ถูกต้อง! bandar เป็นคำเรียกเมืองโดยทั่วไป ไม่เจาะจง จึงเป็น Kata Nama Am"}
+    ]},
+  { prompt:'<span class="malay">Pulau Langkawi</span>',
+    hint:"คำนี้ขึ้นต้นด้วยตัวพิมพ์ใหญ่และระบุชื่อเกาะเฉพาะเจาะจง",
+    options:[
+      {text:"Kata Nama Khas", correct:true, feedback:"ถูกต้อง! Pulau Langkawi คือชื่อเกาะเฉพาะแห่งหนึ่ง (Tempat) จึงเป็น Kata Nama Khas Tak Hidup"},
+      {text:"Kata Nama Am", correct:false, feedback:"ยังไม่ถูก! หากเป็นคำทั่วไปจะใช้ว่า pulau เฉย ๆ แต่ที่นี่ระบุชื่อเกาะเฉพาะ (Langkawi) จึงเป็น Kata Nama Khas"}
+    ]},
+]);
+
+/* ---------- Exercise 1 · Part B: Ganti Nama ---------- */
+const pronounOpts = ["Saya","Beliau","Mereka","Kita","Baginda"];
+function buildPronounQ(promptHtml, correctWord, explain){
+  return {
+    prompt: promptHtml,
+    hint: "ดูว่าประโยคพูดถึง 'ผู้พูดเอง' 'บุคคลที่เคารพ' 'คนหลายคน' หรือ 'กษัตริย์' แล้วเลือกสรรพนามให้ตรงบริบท",
+    options: pronounOpts.map(w=>{
+      const isCorrect = (w === correctWord);
+      return {
+        text: w,
+        correct: isCorrect,
+        feedback: isCorrect
+          ? `ถูกต้อง! ${explain}`
+          : `ยังไม่ใช่ "${w}" — ${explain} คำตอบที่ถูกต้องคือ ${correctWord}`
+      };
+    })
+  };
+}
+renderQuiz("mountB","scoreB",[
+  buildPronounQ('"___ akan belajar bersungguh-sungguh," kata Ali kepada gurunya.', "Saya",
+    'ในประโยคนี้ Ali กำลังพูดถึงตัวเอง ("ฉันจะตั้งใจเรียน") กับครู จึงใช้ Saya ซึ่งสุภาพและเหมาะกับบริบททั่วไป'),
+  buildPronounQ('Sultan Abdullah seorang raja yang adil. ___ sangat dikasihi rakyat.', "Baginda",
+    'ประโยคนี้พูดถึงสุลต่าน (กษัตริย์) จึงต้องใช้ Baginda ซึ่งเป็นคำเฉพาะสำหรับกษัตริย์หรือเชื้อพระวงศ์เท่านั้น'),
+  buildPronounQ('Murid-murid sedang bermain di padang. ___ kelihatan gembira.', "Mereka",
+    'ประโยคก่อนหน้าพูดถึง "นักเรียนหลายคน" (Murid-murid) จึงต้องใช้ Mereka แทนบุคคลหลายคน'),
+  buildPronounQ('"Sebagai warga Malaysia, ___ mestilah bersatu padu," kata Perdana Menteri.', "Kita",
+    'นายกรัฐมนตรีกำลังพูดรวมตัวเองกับผู้ฟังทุกคนในฐานะประชาชนมาเลเซียด้วยกัน จึงใช้ Kita ซึ่งรวมทั้งผู้พูดและผู้ฟัง'),
+  buildPronounQ('Perdana Menteri telah merasmikan majlis itu. ___ berharap agar projek ini berjaya.', "Beliau",
+    'ประโยคนี้พูดถึงนายกรัฐมนตรี ซึ่งเป็นบุคคลที่มีตำแหน่งสูงและควรได้รับความเคารพ จึงใช้ Beliau ไม่ใช่ Dia'),
+]);
+
+/* ---------- Exercise 1 · Part C: Bentuk Kata Nama ---------- */
+const bentukOpts = ["Tunggal","Terbitan","Majmuk","Ganda"];
+function buildBentukQ(word, thai, correct, explain){
+  return {
+    prompt: `<span class="malay">${word}</span> <span style="font-weight:400; color:var(--ink-soft);">(${thai})</span>`,
+    hint: "Tunggal = คำเดี่ยวไม่เติมอะไร · Terbitan = เติม afiks · Majmuk = คำนามรวมกัน 2 คำ · Ganda = คำซ้ำ",
+    options: bentukOpts.map(w=>{
+      const isCorrect = (w === correct);
+      return {text:w, correct:isCorrect, feedback: isCorrect ? `ถูกต้อง! ${explain}` : `ยังไม่ใช่ Kata Nama ${w} — ${explain} คำตอบที่ถูกต้องคือ Kata Nama ${correct}`};
+    })
+  };
+}
+renderQuiz("mountC","scoreC",[
+  buildBentukQ("buku-buku","หนังสือหลายเล่ม","Ganda","คำนี้เกิดจากการซ้ำคำ buku เพื่อแสดงพหูพจน์ จึงเป็น Kata Nama Ganda"),
+  buildBentukQ("kereta api","รถไฟ","Majmuk","คำนี้เกิดจากการนำคำนาม 2 คำ (kereta + api) มารวมกันเป็นความหมายใหม่ จึงเป็น Kata Nama Majmuk"),
+  buildBentukQ("pelajar","นักเรียน","Terbitan","คำนี้เกิดจากการเติมอุปสรรค pe- เข้ากับคำว่า ajar จึงเป็น Kata Nama Terbitan"),
+  buildBentukQ("meja","โต๊ะ","Tunggal","คำนี้เป็นคำรากศัพท์เดี่ยว ไม่ผ่านการเติมคำหรือซ้ำคำใด ๆ จึงเป็น Kata Nama Tunggal"),
+]);
+
+/* ---------- Exercise 2 · Part D: Buah vs Sayur (single) ---------- */
+renderQuiz("mountD","scoreD",[
+  { prompt:'คำใดต่อไปนี้จัดอยู่ในหมวด <b>sayur-sayuran (ผัก)</b>?',
+    hint:"มะเขือเทศแม้จะดูเหมือนผลไม้ แต่ในการจัดหมวดอาหารทั่วไปมักถูกจัดเป็นผัก",
+    options:[
+      {text:"pisang", correct:false, feedback:'Belum tepat! Pisang เป็น buah-buahan หมายถึง "กล้วย" ส่วนคำตอบที่ถูกต้องคือ tomato = "มะเขือเทศ" ซึ่งเป็น sayur-sayuran'},
+      {text:"tomato", correct:true, feedback:'Betul! Tomato หมายถึง "มะเขือเทศ" ซึ่งจัดอยู่ในหมวด sayur-sayuran'},
+      {text:"mangga", correct:false, feedback:'Belum tepat! Mangga เป็น buah-buahan หมายถึง "มะม่วง" ส่วนคำตอบที่ถูกต้องคือ tomato ซึ่งเป็น sayur-sayuran'},
+      {text:"betik", correct:false, feedback:'Belum tepat! Betik เป็น buah-buahan หมายถึง "มะละกอ" ส่วนคำตอบที่ถูกต้องคือ tomato ซึ่งเป็น sayur-sayuran'}
+    ]},
+  { prompt:'คำใดต่อไปนี้จัดอยู่ในหมวด <b>buah-buahan (ผลไม้)</b>?',
+    hint:"คำนี้คือผลไม้สีแดงหรือเขียว เปลือกกรอบ รสหวานอมเปรี้ยว มักปลูกในเขตหนาว",
+    options:[
+      {text:"bayam", correct:false, feedback:'Belum tepat! Bayam เป็น sayur-sayuran หมายถึง "ผักโขม" ส่วนคำตอบที่ถูกต้องคือ epal = "แอปเปิล" ซึ่งเป็น buah-buahan'},
+      {text:"kubis", correct:false, feedback:'Belum tepat! Kubis เป็น sayur-sayuran หมายถึง "กะหล่ำปลี" ส่วนคำตอบที่ถูกต้องคือ epal ซึ่งเป็น buah-buahan'},
+      {text:"epal", correct:true, feedback:'Betul! Epal หมายถึง "แอปเปิล" เป็นผลไม้เปลือกกรอบรสหวานอมเปรี้ยว จัดอยู่ในหมวด buah-buahan'},
+      {text:"ubi", correct:false, feedback:'Belum tepat! Ubi เป็น sayur-sayuran หมายถึง "มันเทศ/มันสำปะหลัง" ส่วนคำตอบที่ถูกต้องคือ epal ซึ่งเป็น buah-buahan'}
+    ]},
+  { prompt:'คำใดต่อไปนี้จัดอยู่ในหมวด <b>buah-buahan (ผลไม้)</b>?',
+    hint:"คำนี้เป็นผลไม้เปลือกเหลือง เนื้อนุ่ม รสหวาน คนไทยรู้จักดี",
+    options:[
+      {text:"bayam", correct:false, feedback:'Belum tepat! Bayam เป็น sayur-sayuran หมายถึง "ผักโขม" ส่วนคำถามต้องการ buah-buahan คำตอบที่ถูกต้องคือ pisang = "กล้วย"'},
+      {text:"pisang", correct:true, feedback:'Betul! Pisang หมายถึง "กล้วย" เป็นผลไม้เปลือกเหลืองเนื้อนุ่ม จัดอยู่ในหมวด buah-buahan'},
+      {text:"terung", correct:false, feedback:'Belum tepat! Terung เป็น sayur-sayuran หมายถึง "มะเขือยาว" ส่วนคำถามต้องการ buah-buahan คำตอบที่ถูกต้องคือ pisang'},
+      {text:"lobak", correct:false, feedback:'Belum tepat! Lobak เป็น sayur-sayuran หมายถึง "แครอท/หัวไชเท้า" ส่วนคำถามต้องการ buah-buahan คำตอบที่ถูกต้องคือ pisang'}
+    ]},
+  { prompt:'คำใดต่อไปนี้จัดอยู่ในหมวด <b>buah-buahan (ผลไม้)</b>?',
+    hint:"ผลไม้ลูกใหญ่ เปลือกเขียวลาย เนื้อในสีแดงฉ่ำน้ำ นิยมกินหน้าร้อน",
+    options:[
+      {text:"tembikai", correct:true, feedback:'Betul! Tembikai เป็น buah-buahan หมายถึง "แตงโม" เป็นผลไม้ที่มีรสหวานและมีน้ำมาก'},
+      {text:"kacang", correct:false, feedback:'Belum tepat! Kacang เป็น sayur-sayuran หมายถึง "ถั่ว" ส่วนคำตอบที่ถูกต้องคือ tembikai ซึ่งเป็น buah-buahan'},
+      {text:"ubi", correct:false, feedback:'Belum tepat! Ubi เป็น sayur-sayuran หมายถึง "มันเทศ" ส่วนคำตอบที่ถูกต้องคือ tembikai ซึ่งเป็น buah-buahan'},
+      {text:"tomato", correct:false, feedback:'Belum tepat! Tomato เป็น sayur-sayuran หมายถึง "มะเขือเทศ" ส่วนคำตอบที่ถูกต้องคือ tembikai ซึ่งเป็น buah-buahan'}
+    ]},
+]);
+
+/* ---------- Exercise 2 · Part E: pairs ---------- */
+renderQuiz("mountE","scoreE",[
+  { prompt:'คู่คำใดเป็น <b>buah-buahan</b> ทั้งคู่?',
+    hint:"ทั้งสองคำต้องเป็นผลไม้เท่านั้น ไม่มีผักปนอยู่",
+    options:[
+      {text:"pisang dan mangga", correct:true, feedback:'Betul! Pisang (กล้วย) และ mangga (มะม่วง) เป็น buah-buahan ทั้งคู่'},
+      {text:"bayam dan pisang", correct:false, feedback:'Belum tepat! Bayam เป็น sayur-sayuran (ผักโขม) ส่วน pisang เป็นผลไม้ จึงไม่ใช่คู่ buah-buahan ล้วน ๆ คำตอบที่ถูกต้องคือ pisang dan mangga'},
+      {text:"tomato dan tembikai", correct:false, feedback:'Belum tepat! Tomato เป็น sayur-sayuran (มะเขือเทศ) ส่วน tembikai เป็นผลไม้ จึงไม่ใช่คู่ buah-buahan ล้วน ๆ คำตอบที่ถูกต้องคือ pisang dan mangga'}
+    ]},
+  { prompt:'คู่คำใดเป็น <b>sayur-sayuran</b> ทั้งคู่?',
+    hint:"ทั้งสองคำต้องเป็นผักเท่านั้น ไม่มีผลไม้ปนอยู่",
+    options:[
+      {text:"bayam dan kubis", correct:true, feedback:'Betul! Bayam (ผักโขม) และ kubis (กะหล่ำปลี) เป็น sayur-sayuran ทั้งคู่'},
+      {text:"epal dan bayam", correct:false, feedback:'Belum tepat! Epal เป็น buah-buahan (แอปเปิล) ส่วน bayam เป็นผัก จึงไม่ใช่คู่ sayur-sayuran ล้วน ๆ คำตอบที่ถูกต้องคือ bayam dan kubis'},
+      {text:"tembikai dan lobak", correct:false, feedback:'Belum tepat! Tembikai เป็น buah-buahan (แตงโม) ส่วน lobak เป็นผัก จึงไม่ใช่คู่ sayur-sayuran ล้วน ๆ คำตอบที่ถูกต้องคือ bayam dan kubis'}
+    ]},
+  { prompt:'คู่คำใดเป็น <b>buah-buahan</b> ทั้งคู่?',
+    hint:"ทั้งสองคำเป็นผลไม้เปลือกหนา นิยมกินสดในหน้าร้อน",
+    options:[
+      {text:"tembikai dan betik", correct:true, feedback:'Betul! Tembikai (แตงโม) และ betik (มะละกอ) เป็น buah-buahan ทั้งคู่'},
+      {text:"timun dan tembikai", correct:false, feedback:'Belum tepat! Timun เป็น sayur-sayuran (แตงกวา) ส่วน tembikai เป็นผลไม้ จึงไม่ใช่คู่ buah-buahan ล้วน ๆ คำตอบที่ถูกต้องคือ tembikai dan betik'},
+      {text:"kacang dan betik", correct:false, feedback:'Belum tepat! Kacang เป็น sayur-sayuran (ถั่ว) ส่วน betik เป็นผลไม้ จึงไม่ใช่คู่ buah-buahan ล้วน ๆ คำตอบที่ถูกต้องคือ tembikai dan betik'}
+    ]},
+  { prompt:'คู่คำใดเป็น <b>sayur-sayuran</b> ทั้งคู่?',
+    hint:"คำแรกคือมะเขือเทศ คำที่สองคือแตงกวา ทั้งสองนิยมทานสดในสลัด",
+    options:[
+      {text:"tomato dan timun", correct:true, feedback:'Betul! Tomato dan timun เป็น sayur-sayuran หมายถึง "มะเขือเทศและแตงกวา" ทั้งสองเป็นผักที่นิยมทานสดในสลัดหรือเครื่องเคียง'},
+      {text:"tomato dan mangga", correct:false, feedback:'Belum tepat! Mangga เป็น buah-buahan (มะม่วง) ส่วน tomato เป็นผัก จึงไม่ใช่คู่ sayur-sayuran ล้วน ๆ คำตอบที่ถูกต้องคือ tomato dan timun'},
+      {text:"timun dan pisang", correct:false, feedback:'Belum tepat! Pisang เป็น buah-buahan (กล้วย) ส่วน timun เป็นผัก จึงไม่ใช่คู่ sayur-sayuran ล้วน ๆ คำตอบที่ถูกต้องคือ tomato dan timun'}
+    ]},
+]);
+</script>
+</body>
+</html>
